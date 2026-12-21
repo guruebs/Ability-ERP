@@ -1,0 +1,21 @@
+{
+  "package_name": "ABILITY_ERP_PRODUCTION_INSTALLER.zip",
+  "application": "ABILITY ERP",
+  "version": "1.0.0",
+  "target_os": "Windows Server 2022 Standard",
+  "target_node": "Node.js v20+ (compatible with v20 LTS, v22 LTS, v26.13.1)",
+  "target_db": "Microsoft SQL Server 2022 Express (MSSQLSERVER / 127.0.0.1:1433 / ABILITY_ERP)",
+  "target_domain": "erp.abilityautomation.com",
+  "official_email": "sales@ability-automation.com",
+  "default_app_dir": "E:\\ABILITY_ERP",
+  "default_data_dir": "E:\\ABILITY_ERP_DATA",
+  "default_backup_dir": "E:\\ABILITY_ERP_DATA\\backups",
+  "default_log_dir": "E:\\ABILITY_ERP_DATA\\logs",
+  "windows_build_fix": "frontend/scripts/run-craco.js + hardened scripts/build.js (zero Unix NODE_ENV syntax)",
+  "sql_express_backup_fix": "Auto-detects SQL Server Express and omits unsupported WITH COMPRESSION",
+  "built_at_utc": "2026-12-13T09:38:31.337Z",
+  "includes_prebuilt_frontend": true,
+  "includes_secrets": false,
+  "includes_production_data": false,
+  "file_count": 446
+}

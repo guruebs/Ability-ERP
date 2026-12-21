@@ -1,0 +1,27 @@
+{
+  "name": "ability-erp-portal",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node scripts/build.js",
+    "start": "node server.js",
+    "lint": "node -c server.js && node -c scripts/build.js && node -c frontend/scripts/run-craco.js && node -c scripts/provision-admin.js && node -c scripts/build-production-installer.js && node -c scripts/generate-user-manual.js && node -c server/configEnv.js && node -c server/mailEngine.js && node -c server/userManualPdf.js && node -c server/orderCatalog.js && node -c server/segmentCatalog.js && node -c server/segmentTargetEngine.js && node -c server/workflowEngine.js && node -c server/manufacturingEngine.js && node -c server/warrantyAndPackingEngine.js && node -c server/amcServiceEngine.js && node -c server/advancedControlsEngine.js && node -c server/db/mssqlClient.js && node -c server/db/migrator.js && node -c server/db/sqlSync.js && node -c server/data.js && node -c server/store.js && node -c server/security.js && node -c server/totp.js && node -c server/pdf.js && node -c server/vendorCrypto.js && node -c server/vendorValidation.js && node -c server/vendorMailer.js && node -c server/routes/auth.js && node -c server/routes/core.js && node -c server/routes/crm.js && node -c server/routes/email.js && node -c server/routes/segmentsTargets.js && node -c server/routes/procurement.js && node -c server/routes/operations.js && node -c server/routes/finance_hr.js && node -c server/routes/workflow.js && node -c server/routes/manufacturing.js && node -c server/routes/tasks.js && node -c server/routes/serviceAmc.js && node -c server/routes/vendorPublic.js && node -c server/routes/vendorPortal.js && node -c server/routes/vendorAdmin.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "archiver": "^8.0.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "mssql": "^12.8.4",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.6",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "xlsx": "^0.18.5"
+  }
+}

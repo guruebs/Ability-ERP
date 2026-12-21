@@ -1,0 +1,53 @@
+# Files and directories that must NOT be included in the Windows production
+# deployment zip. Consumed by deploy/windows/scripts/make_release.ps1
+# (or any equivalent packager).
+
+# Preview / development DB and WAL files
+backend/data/
+backend/data/**
+
+# Local caches
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs — must be built on the Windows host
+backend/venv/
+backend/.venv/
+frontend/node_modules/
+
+# Secrets, logs, build artefacts
+backend/.env
+backend/.env.*
+**/.DS_Store
+**/npm-debug.log
+**/*.log
+phase*_test_output.log
+phase*_retest_output.log
+
+# Test artefacts & test scripts not needed in production
+backend/backend_test.py
+backend/serial_tracking_test.py
+backend/iteration_12_regression_test.py
+backend/tests/
+/tests/
+test_reports/
+
+# Emergent-internal metadata (Linux platform)
+.emergent/
+.emergent/**
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Yarn / npm build intermediates on the repo root (frontend bundle is built
+# on the Windows host or in CI before copying into IIS)
+frontend/build/
+frontend/dist/
+yarn.lock.bak
