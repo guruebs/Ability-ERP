@@ -1,0 +1,41 @@
+================================================================================
+ Ability ERP v1.1.0 - Windows Server 2022 One-Click Installation Package
+ Target: E:\ABILITY_ERP | Data: E:\ABILITY_ERP_DATA | IP: 172.50.50.250
+================================================================================
+
+PREREQUISITES (installed once on Windows Server 2022):
+  1. Microsoft SQL Server 2022 (default instance: MSSQLSERVER)
+  2. Node.js 20 LTS (64-bit, on PATH)
+  3. Python 3.12 (64-bit, on PATH)
+
+ONE-CLICK PRODUCTION INSTALL:
+  Right-click INSTALL_ABILITY_ERP.bat -> Run as administrator.
+
+  Defaults applied automatically:
+    - Application folder : E:\ABILITY_ERP
+    - Data folder        : E:\ABILITY_ERP_DATA
+    - Server IP / URL    : http://172.50.50.250:3000
+    - SQL Server         : MSSQLSERVER (database ABILITY_ERP)
+
+  Safe to re-run for upgrades:
+    - Never drops or overwrites existing ABILITY_ERP database or tables.
+    - Never overwrites E:\ABILITY_ERP_DATA\config\.env or uploaded files.
+    - Applies only new version-controlled migrations in server\db\migrations\.
+
+POST-INSTALL VERIFICATION & REPORTS:
+  - Installation report : E:\ABILITY_ERP_DATA\logs\INSTALLATION_REPORT_*.txt
+  - Initial admin login : E:\ABILITY_ERP_DATA\logs\INITIAL_ADMIN_PASSWORD.txt
+                          (log in once, change password, then delete file)
+  - Re-verify anytime   : VERIFY_ABILITY_ERP.bat
+
+OPERATIONS:
+  START_ABILITY_ERP.bat           Start AbilityERP Windows Service & health check
+  STOP_ABILITY_ERP.bat            Graceful stop (prevents watchdog auto-restart)
+  STATUS_ABILITY_ERP.bat          Service, DB, firewall, and health diagnostics
+  BACKUP_ABILITY_ERP.bat          Verified SQL Server .bak + documents backup
+  RESTORE_ABILITY_ERP.bat         SHA-256 + RESTORE VERIFYONLY verified restore
+  MIGRATE_DATABASE_ABILITY_ERP.bat Run pending SQL migrations safely
+  UNINSTALL_ABILITY_ERP.bat       Remove service/tasks/firewall (KEEPS ALL DATA)
+
+FULL GUIDE: README_WINDOWS_DEPLOYMENT.md
+================================================================================

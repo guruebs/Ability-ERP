@@ -1,0 +1,41 @@
+Ability ERP v1.0.0 Windows Server 2022 install package
+Branch        : feature/serial-ui-fy-selector
+Commit        : 7fcfaa3
+File          : ability-erp-v1.0.0-windows.zip
+Size          : 3322212 bytes
+SHA-256       : 38fc038642e4a2c3a4f80bc6b4258d7a50e715851f7f7e38ff9cf1344281ca71
+Rebuilt       : 2026-11-27T04:32:41Z
+Files in ZIP  : 380
+
+Changes vs previous ZIP
+  - frontend/package-lock.json is now included (lockfileVersion 3, 1581 packages)
+  - Installer refuses to proceed if package-lock.json is missing
+  - If Corepack enforces yarn on the Windows host, installer disables it and retries npm ci
+  - frontend/yarn.lock is kept for developer workstation convenience (not used on Windows install)
+  - docs/test_logs/linux_harness_install.log appended with the npm ci + npm run build verification
+
+Contents (top level)
+  .gitattributes
+  .gitignore
+  BACKUP_ABILITY_ERP.bat
+  DISABLE_AUTOSTART_ABILITY_ERP.bat
+  ENABLE_AUTOSTART_ABILITY_ERP.bat
+  INSTALL_ABILITY_ERP.bat
+  INSTALL_NOTES.txt
+  README.md
+  README_WINDOWS_DEPLOYMENT.md
+  RESTORE_ABILITY_ERP.bat
+  START_ABILITY_ERP.bat
+  STATUS_ABILITY_ERP.bat
+  STOP_ABILITY_ERP.bat
+  SWITCH_DATABASE_ABILITY_ERP.bat
+  backend
+  deploy
+  docs
+  frontend
+  memory
+  tools
+
+Excludes
+  node_modules, venv, backend/data, ABILITY_ERP_DATA, backups, logs, .env files,
+  *.db, *.sqlite, caches, test harness scripts

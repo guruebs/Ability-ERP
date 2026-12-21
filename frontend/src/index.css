@@ -1,0 +1,127 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 210 25% 97%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 188 78% 28%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 20% 95%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 210 20% 95%;
+        --muted-foreground: 215 16% 38%;
+        --accent: 186 65% 92%;
+        --accent-foreground: 188 78% 22%;
+        --destructive: 0 72% 48%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 214 20% 87%;
+        --input: 214 20% 84%;
+        --ring: 188 78% 28%;
+        --success: 142 60% 30%;
+        --warning: 38 92% 42%;
+        --info: 205 85% 40%;
+        --sidebar: 222 47% 11%;
+        --sidebar-foreground: 210 40% 98%;
+        --sidebar-muted: 215 25% 17%;
+        --sidebar-border: 215 25% 20%;
+        --chart-1: 188 78% 28%;
+        --chart-2: 205 85% 40%;
+        --chart-3: 38 92% 45%;
+        --chart-4: 142 60% 32%;
+        --chart-5: 215 16% 47%;
+        --radius: 0.6rem;
+    }
+
+    .dark {
+        --background: 222 35% 9%;
+        --foreground: 210 35% 96%;
+        --card: 222 30% 13%;
+        --card-foreground: 210 35% 96%;
+        --popover: 222 30% 13%;
+        --popover-foreground: 210 35% 96%;
+        --primary: 188 72% 44%;
+        --primary-foreground: 222 47% 8%;
+        --secondary: 217 26% 19%;
+        --secondary-foreground: 210 35% 96%;
+        --muted: 217 26% 19%;
+        --muted-foreground: 215 18% 70%;
+        --accent: 188 45% 20%;
+        --accent-foreground: 188 78% 86%;
+        --destructive: 0 72% 52%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 217 24% 23%;
+        --input: 217 24% 25%;
+        --ring: 188 72% 44%;
+        --success: 142 60% 42%;
+        --warning: 38 92% 50%;
+        --info: 205 85% 55%;
+        --sidebar: 222 42% 8%;
+        --sidebar-foreground: 210 40% 98%;
+        --sidebar-muted: 215 25% 17%;
+        --sidebar-border: 217 26% 18%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-heading {
+        font-family: "IBM Plex Sans", "Inter", system-ui, "Segoe UI", sans-serif;
+    }
+    .font-mono, code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* Harmonise existing light-mode surface/text utilities when Dark Mode is active */
+html.dark .bg-white {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--card-foreground));
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/40,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-100 {
+    background-color: hsl(var(--secondary)) !important;
+}
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-white:hover {
+    background-color: hsl(217 26% 22%) !important;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+    color: hsl(var(--foreground)) !important;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+    color: hsl(215 20% 78%) !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+    border-color: hsl(var(--border)) !important;
+}
+
